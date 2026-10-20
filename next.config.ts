@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { securityHeaders } from "./lib/server/security";
+import { securityHeaders } from "./lib/server/security.ts";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
   // Trang /tinh-nang/* đã bỏ: giữ link cũ không gãy (SEO/bookmark).
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "taothiepcuoi.raystudio.com.vn" }],
+        destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path*",
+        permanent: true,
+      },
       { source: "/tinh-nang/:slug*", destination: "/", permanent: true },
       { source: "/cong-cu/so-do-cho-ngoi", destination: "/cong-cu-dam-cuoi", permanent: true },
       // Plain-HTTP visits reached Workers and got a full 200 (duplicate content). Cloudflare's cf-visitor header

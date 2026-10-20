@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "npm run build:next && opennextjs-cloudflare build --skipNextBuild --skipWranglerConfigCheck && opennextjs-cloudflare populateCache local && node scripts/check-worker-size.mjs && node scripts/prepare-sites-worker.mjs",
     "prebuild:next": "node scripts/build-photo-variants.mjs",
-    "build:next": "next build",
+    "build:next": "NEXT_PUBLIC_SITE_URL=\"${NEXT_PUBLIC_SITE_URL:-https://taothiepcuoimienphi.raystudio.com.vn}\" next build",
     "start": "next start",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",

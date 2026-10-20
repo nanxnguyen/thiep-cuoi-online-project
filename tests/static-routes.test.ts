@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import nextConfig from "../next.config.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -28,4 +29,18 @@ test("every query `has` in next.config carries a value (OpenNext matches value-l
   const queryHas = read("next.config.ts").match(/\{[^{}]*type: "query"[^{}]*\}/g) ?? [];
   assert.ok(queryHas.length > 0);
   for (const h of queryHas) assert.match(h, /value: /, h);
+});
+
+test("the legacy production host permanently redirects to the canonical host", async () => {
+  assert.ok(nextConfig.redirects);
+  const redirects = await nextConfig.redirects();
+  assert.deepEqual(
+    redirects.find((redirect) => redirect.has?.some((condition) => condition.type === "host" && condition.value === "taothiepcuoi.raystudio.com.vn")),
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "taothiepcuoi.raystudio.com.vn" }],
+      destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path*",
+      permanent: true,
+    },
+  );
 });
