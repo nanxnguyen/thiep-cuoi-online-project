@@ -9,7 +9,7 @@ export const post: Post = {
   cover: { src: "/photos/retro-pho-cho.jpg", w: 818, h: 1200, alt: "Cô dâu váy trắng cầm hoa đứng cạnh chú rể đeo cà vạt giữa khu phố chợ phong cách retro", focus: "50% 40%" },
   keyword: "gửi thiệp cưới trước bao lâu",
   date: "2026-10-04",
-  updated: "2026-10-04",
+  updated: "2026-10-25",
   excerpt: "Gửi sớm quá thì khách quên, gửi sát ngày thì khách không kịp sắp xếp. Đây là gợi ý mốc cho từng nhóm khách, cách đặt hạn xác nhận và khi nào nên nhắc lại.",
   related: ["cach-viet-loi-moi-cuoi", "checklist-chuan-bi-dam-cuoi", "lap-danh-sach-khach-moi-cuoi"],
   blocks: [
@@ -45,7 +45,7 @@ export const post: Post = {
     },
     {
       t: "p",
-      text: "Với người lớn tuổi, thứ tự quan trọng hơn thời gian: nên đến thăm hoặc gọi điện trước, sau đó mới gửi thiệp để họ có đủ thông tin. Việc này vừa đúng lễ nghĩa vừa tránh cảm giác họ biết tin qua một đường link. Thời điểm thường vào khoảng bốn đến sáu tuần trước ngày cưới.",
+      text: "Với người lớn tuổi, thứ tự quan trọng hơn thời gian: nên đến thăm hoặc gọi điện trước, sau đó mới gửi thiệp để họ có đủ thông tin. Việc này vừa đúng lễ nghĩa vừa tránh cảm giác họ biết tin qua một đường link. Thời điểm thường vào khoảng bốn đến sáu tuần trước ngày cưới. Nên ghi gì trên thiệp cho nhóm này, xem bài [thiệp báo hỷ là gì](/blog/thiep-bao-hy).",
     },
     {
       t: "h3",

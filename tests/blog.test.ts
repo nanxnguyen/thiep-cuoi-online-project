@@ -5,8 +5,8 @@ import { PUBLIC_ROUTES } from "../lib/route-inventory.ts";
 import { readFileSync } from "node:fs";
 import type { PostImage } from "../lib/blog/index.ts";
 
-test("six posts with unique kebab-case slugs, newest first", () => {
-  assert.equal(posts.length, 6);
+test("seven posts with unique kebab-case slugs, newest first", () => {
+  assert.equal(posts.length, 7);
   assert.equal(new Set(posts.map((p) => p.slug)).size, posts.length);
   for (const p of posts) assert.match(p.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, p.slug);
   const dates = posts.map((p) => p.date);

@@ -20,7 +20,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "/demo": page("Xem thử thiệp cưới online MỘC", "Xem thử các kiểu bìa và trải nghiệm thiệp cưới online MỘC: phong bì mở thiệp, đếm ngược ngày cưới, lời chúc và mừng cưới bằng QR trên điện thoại.", 0.8, "weekly"),
   "/bang-gia": page("Giá thiệp cưới online: miễn phí ra mắt", "Bảng giá thiệp cưới online MỘC: miễn phí toàn bộ — 50 mẫu, RSVP, QR mừng cưới, không cần tài khoản hay thẻ. Tạo thiệp ngay →", 0.8, "weekly"),
   "/thiet-ke-thiep-rieng": page("Thiết kế thiệp cưới riêng theo yêu cầu", "Muốn một tấm thiệp cưới online độc bản? MỘC nhận thiết kế riêng theo ý tưởng, màu sắc và ảnh của hai bạn. Gửi yêu cầu để được tư vấn và báo giá.", 0.6, "monthly", "2026-10-03"),
-  "/blog": page("Blog cưới: hướng dẫn chuẩn bị đám cưới", "Hướng dẫn thực tế để chuẩn bị đám cưới: cách làm thiệp cưới online, viết lời mời, mừng cưới bằng QR, lập danh sách khách và lịch gửi thiệp.", 0.8, "weekly", "2026-10-04"),
+  "/blog": page("Blog cưới: hướng dẫn chuẩn bị đám cưới", "Hướng dẫn thực tế để chuẩn bị đám cưới: cách làm thiệp cưới online, viết lời mời, mừng cưới bằng QR, lập danh sách khách và lịch gửi thiệp.", 0.8, "weekly", "2026-10-25"),
   "/tro-giup": page("Hướng dẫn làm thiệp cưới online", "Giải đáp về link chỉnh sửa, xuất bản, ảnh và nhạc, xác nhận tham dự, lời chúc và quyền riêng tư khi làm thiệp cưới online với MỘC.", 0.8, "weekly"),
   "/thiep-cuoi-online-mien-phi": page("Thiệp cưới online miễn phí, không cần đăng ký", "Tạo thiệp cưới online miễn phí với mẫu đẹp, xác nhận tham dự (RSVP), bản đồ, QR tiền mừng và nhạc nền. Không cần tài khoản, gửi link qua Zalo trong vài phút.", 0.9, "weekly"),
   "/tao-thiep-cuoi": page("Cách tạo thiệp cưới online trong vài phút", "Hướng dẫn tạo thiệp cưới online từng bước: chọn mẫu, nhập thông tin, thêm ảnh và nhạc, xem trước trực tiếp rồi gửi link thiệp cho khách mời qua Zalo.", 0.9, "weekly"),
@@ -41,9 +41,20 @@ export const SEO_PAGES: Record<string, SeoPage> = {
 
 type TemplateSeoInput = { id: string; name: string; seo: string };
 
-// "/templates/[id]": title carries the template name, description is the registry's own copy.
+// Templates whose name is itself a search phrase get a title built around that phrase (Search Console:
+// "mẫu thiệp báo hỷ online" lands on /templates/bao-hy).
+const TEMPLATE_TITLE: Record<string, string> = {
+  "bao-hy": "Mẫu thiệp báo hỷ online miễn phí",
+  "song-hy": "Mẫu thiệp cưới chữ Song Hỷ online miễn phí",
+};
+
+// "/templates/[id]": title carries the template name plus the longest "online miễn phí" tail that still fits,
+// description is the registry's own copy.
 export function templateSeo(t: TemplateSeoInput): { title: string; description: string } {
-  return { title: `Mẫu thiệp cưới ${t.name}`, description: t.seo };
+  const base = `Mẫu thiệp cưới ${t.name}`;
+  const fits = (title: string) => (title + TITLE_SUFFIX).length <= TITLE_MAX;
+  const title = TEMPLATE_TITLE[t.id] ?? [`${base} online miễn phí`, `${base} online`].find(fits) ?? base;
+  return { title, description: t.seo };
 }
 
 export function pageMetadata(path: string) {

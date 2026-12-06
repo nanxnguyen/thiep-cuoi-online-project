@@ -36,11 +36,14 @@ const nextConfig: NextConfig = {
   },
   // Trang /tinh-nang/* đã bỏ: giữ link cũ không gãy (SEO/bookmark).
   async redirects() {
+    // Root gets its own rule: OpenNext leaves an empty `:path*` unsubstituted, so `/` went to the literal `/:path*` (404).
+    const legacyHost = [{ type: "host" as const, value: "taothiepcuoi.raystudio.com.vn" }];
     return [
+      { source: "/", has: legacyHost, destination: "https://taothiepcuoimienphi.raystudio.com.vn/", permanent: true },
       {
-        source: "/:path*",
-        has: [{ type: "host" as const, value: "taothiepcuoi.raystudio.com.vn" }],
-        destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path*",
+        source: "/:path+",
+        has: legacyHost,
+        destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path+",
         permanent: true,
       },
       { source: "/tinh-nang/:slug*", destination: "/", permanent: true },

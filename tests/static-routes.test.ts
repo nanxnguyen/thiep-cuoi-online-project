@@ -34,13 +34,13 @@ test("every query `has` in next.config carries a value (OpenNext matches value-l
 test("the legacy production host permanently redirects to the canonical host", async () => {
   assert.ok(nextConfig.redirects);
   const redirects = await nextConfig.redirects();
+  const has = [{ type: "host", value: "taothiepcuoi.raystudio.com.vn" }];
+  // The root needs its own rule: OpenNext leaves an empty `:path*` unsubstituted, so `/` went to the literal `/:path*` (404).
   assert.deepEqual(
-    redirects.find((redirect) => redirect.has?.some((condition) => condition.type === "host" && condition.value === "taothiepcuoi.raystudio.com.vn")),
-    {
-      source: "/:path*",
-      has: [{ type: "host", value: "taothiepcuoi.raystudio.com.vn" }],
-      destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path*",
-      permanent: true,
-    },
+    redirects.filter((redirect) => redirect.has?.some((condition) => condition.type === "host" && condition.value === "taothiepcuoi.raystudio.com.vn")),
+    [
+      { source: "/", has, destination: "https://taothiepcuoimienphi.raystudio.com.vn/", permanent: true },
+      { source: "/:path+", has, destination: "https://taothiepcuoimienphi.raystudio.com.vn/:path+", permanent: true },
+    ],
   );
 });

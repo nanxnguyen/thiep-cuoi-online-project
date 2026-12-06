@@ -5,6 +5,7 @@ import { post as mungCuoiBangQr } from "./posts/mung-cuoi-bang-qr.ts";
 import { post as checklistChuanBiDamCuoi } from "./posts/checklist-chuan-bi-dam-cuoi.ts";
 import { post as guiThiepCuoiTruocBaoLau } from "./posts/gui-thiep-cuoi-truoc-bao-lau.ts";
 import { post as lapDanhSachKhachMoiCuoi } from "./posts/lap-danh-sach-khach-moi-cuoi.ts";
+import { post as thiepBaoHy } from "./posts/thiep-bao-hy.ts";
 
 export type { Block, Post, PostFaq, PostImage } from "./types.ts";
 
@@ -16,6 +17,7 @@ export const posts: readonly Post[] = [
   checklistChuanBiDamCuoi,
   guiThiepCuoiTruocBaoLau,
   lapDanhSachKhachMoiCuoi,
+  thiepBaoHy,
 ].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "vi"));
 
 export const getPost = (slug: string): Post | undefined => posts.find((p) => p.slug === slug);

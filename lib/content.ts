@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { isLibraryMusicUrl } from "./music.ts";
 
+// The site CSP forbids eval, so skip zod's JIT probe (`new Function("")`), which otherwise logs a CSP issue in Studio.
+z.config({ jitless: true });
+
 export const MAX_EVENTS = 6;
 export const MAX_ALBUM = 24;
 export const MAX_QUESTIONS = 3;

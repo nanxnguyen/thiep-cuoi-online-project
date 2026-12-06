@@ -33,6 +33,13 @@ test("titles and descriptions are unique across pages", () => {
   assert.equal(new Set(descriptions).size, descriptions.length);
 });
 
+test("template titles target 'online' intent, bao-hy targets the 'thiệp báo hỷ' query", () => {
+  for (const t of templates) assert.match(templateSeo(t).title, /online/, t.id);
+  const baoHy = templates.find((t) => t.id === "bao-hy")!;
+  assert.match(templateSeo(baoHy).title, /thiệp báo hỷ/);
+  assert.match(templateSeo(baoHy).description, /thiệp báo hỷ/);
+});
+
 import { metadataFor, withShareImage } from "../lib/seo.ts";
 
 test("a page share image replaces both the Open Graph and the layout's twitter image", () => {

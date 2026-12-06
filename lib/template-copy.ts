@@ -1,6 +1,7 @@
 // Long-form copy for /templates/[id] (SEO: each detail page needs its own words, not just the shared layout).
 // Suggestions only (who it suits, which photos work): never a claim about features the template lacks.
 import { templates, type Archetype, type Template } from "./templates.ts";
+import type { Faq } from "./marketing/help.ts";
 
 export const archetypeCopy: Record<Archetype, { label: string; text: string }> = {
   traditional: {
@@ -80,6 +81,34 @@ export const templateFit: Record<string, string> = {
   "chung-minh": "Chúng Mình hợp cặp đôi trẻ, vui tính, muốn thiệp kể chuyện bằng minh hoạ chibi và bong bóng thoại. Viết những câu thoại ngắn, dí dỏm để khách đọc là bật cười.",
   "cat-giay": "Cắt Giấy hợp cặp đôi yêu đồ thủ công, thích những lớp giấy chồng lên nhau tạo chiều sâu quanh tên. Tông xanh, hồng hoặc lam đều nhẹ nhàng, hợp tiệc ban ngày.",
   "duyen-tinh-tu": "Duyên Tinh Tú hợp cặp đôi mộng mơ, tin rằng ngày cưới là ngày các vì sao sắp đặt. Chòm sao gieo từ đúng ngày cưới, hợp tiệc tối và ảnh cưới chụp đêm hoặc tông lam tím.",
+};
+
+// Q&A for templates that rank for a search phrase of their own (bao-hy: "mẫu thiệp báo hỷ online"). Rendered
+// with FAQPage JSON-LD under the long-form copy.
+export const templateFaq: Partial<Record<string, readonly Faq[]>> = {
+  "bao-hy": [
+    {
+      q: "Mẫu Báo Hỷ có mấy màu?",
+      a: "Hai màu: đỏ son truyền thống và lam. Đổi màu bất cứ lúc nào trong Studio, nội dung đã nhập giữ nguyên.",
+    },
+    {
+      q: "Mẫu Báo Hỷ ghi được những thông tin gì?",
+      a: "Tên cô dâu, chú rể và phụ huynh hai bên kèm địa chỉ, ngày giờ từng lễ (lễ vu quy, lễ thành hôn, tiệc cưới), ngày âm lịch nếu gia đình cần, giờ đón khách và địa điểm có bản đồ. Mẫu Báo Hỷ có sẵn chỗ cho tất cả các mục này.",
+    },
+    {
+      q: "Gửi thiệp báo hỷ online cho ông bà, cô chú có ổn không?",
+      a: "Ổn, nếu thiệp dễ đọc. Báo Hỷ dùng chữ rõ, bố cục theo từng lễ, khách chỉ cần bấm link qua Zalo là xem được, không cần cài ứng dụng. Với người lớn tuổi, có thể gửi kèm thiệp giấy hoặc gọi điện báo trước.",
+    },
+    {
+      q: "Một thiệp báo hỷ ghi được mấy lễ?",
+      a: "Tối đa 6 lễ trên một thiệp, ví dụ lễ ăn hỏi, lễ vu quy nhà gái, lễ thành hôn nhà trai và tiệc cưới, mỗi lễ có ngày giờ, địa điểm và bản đồ riêng.",
+    },
+  ],
+};
+
+// A guide article per archetype, linked under its templates' long-form copy.
+export const archetypeGuide: Partial<Record<Archetype, { href: string; label: string }>> = {
+  traditional: { href: "/blog/thiep-bao-hy", label: "Thiệp báo hỷ là gì, cần ghi những gì" },
 };
 
 // Same-archetype neighbours, taken in catalog order after this template (wrapping), so every page links onward.

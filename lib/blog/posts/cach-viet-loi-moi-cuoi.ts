@@ -9,9 +9,9 @@ export const post: Post = {
   cover: { src: "/photos/ao-dai-do.jpg", w: 683, h: 1024, alt: "Cô dâu mặc áo dài đỏ thêu vàng đứng cạnh chú rể mặc vest đen", focus: "50% 22%" },
   keyword: "cách viết lời mời cưới",
   date: "2026-10-04",
-  updated: "2026-10-04",
+  updated: "2026-10-25",
   excerpt: "Cùng một đám cưới nhưng lời mời gửi ông bà, bạn thân và đồng nghiệp không thể giống nhau. Đây là cách viết cho từng nhóm, kèm vài mẫu để sửa lại theo giọng của bạn.",
-  related: ["cach-lam-thiep-cuoi-online", "gui-thiep-cuoi-truoc-bao-lau", "lap-danh-sach-khach-moi-cuoi"],
+  related: ["cach-lam-thiep-cuoi-online", "gui-thiep-cuoi-truoc-bao-lau", "thiep-bao-hy"],
   blocks: [
     {
       t: "p",
@@ -42,7 +42,7 @@ export const post: Post = {
     { t: "h2", text: "Lời mời gửi ông bà, cô chú và họ hàng" },
     {
       t: "p",
-      text: "Với người lớn tuổi, xưng hô đúng là phần quan trọng nhất. Dùng đúng vai vế (con, cháu), mở đầu bằng lời kính báo và đừng dùng biểu tượng cảm xúc. Nếu có thể, nên gọi điện hoặc đến thăm trực tiếp trước, rồi gửi thiệp sau như một lời nhắc kèm thông tin chi tiết.",
+      text: "Với người lớn tuổi, xưng hô đúng là phần quan trọng nhất. Dùng đúng vai vế (con, cháu), mở đầu bằng lời kính báo và đừng dùng biểu tượng cảm xúc. Nếu có thể, nên gọi điện hoặc đến thăm trực tiếp trước, rồi gửi thiệp sau như một lời nhắc kèm thông tin chi tiết. Thiệp gửi họ hàng nên ghi đủ tên phụ huynh và từng lễ như một tấm [thiệp báo hỷ](/blog/thiep-bao-hy).",
     },
     {
       t: "tip",

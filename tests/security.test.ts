@@ -1,18 +1,65 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { assertSameOrigin, securityHeaders } from "../lib/server/security.ts";
-import { enforceRateLimit, consumeRateLimit } from "../lib/server/rate-limit.ts";
-import { routeResponse } from "../lib/server/http.ts";
+import { enforceRateLimit, consumeRateLimit, limitFailures } from "../lib/server/rate-limit.ts";
+import { HttpError, routeResponse } from "../lib/server/http.ts";
 import { readFileSync } from "node:fs";
 
 test("security headers prevent framing, MIME sniffing, and referrer leakage", () => {
-  assert.deepEqual(securityHeaders(), {
+  const { "Content-Security-Policy": _csp, ...rest } = securityHeaders();
+  assert.deepEqual(rest, {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Strict-Transport-Security": "max-age=31536000",
   });
+});
+
+test("CSP locks down sources but keeps what the app needs", () => {
+  const csp = securityHeaders({ NODE_ENV: "production", NEXT_PUBLIC_SUPABASE_URL: "https://abc.supabase.co/" })["Content-Security-Policy"];
+  const directive = (name: string) => csp.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${name} `));
+  assert.equal(directive("default-src"), "default-src 'self'");
+  assert.equal(directive("object-src"), "object-src 'none'");
+  assert.equal(directive("base-uri"), "base-uri 'self'");
+  assert.equal(directive("frame-ancestors"), "frame-ancestors 'none'");
+  assert.equal(directive("form-action"), "form-action 'self'");
+  assert.match(directive("connect-src")!, /https:\/\/abc\.supabase\.co wss:\/\/abc\.supabase\.co/);
+  assert.match(directive("connect-src")!, /https:\/\/unpkg\.com/);
+  assert.match(directive("connect-src")!, / blob: /);
+  assert.match(directive("script-src")!, /'wasm-unsafe-eval'/);
+  assert.doesNotMatch(directive("script-src")!, /'unsafe-eval'/);
+  assert.match(securityHeaders({ NODE_ENV: "development" })["Content-Security-Policy"], /'unsafe-eval'/);
+});
+
+test("failure limiter blocks a full bucket and only counts rejected attempts", async () => {
+  const consumed: unknown[] = [];
+  const client = (row: unknown) => ({
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: row, error: null }) }) }) }),
+    rpc: async (...args: unknown[]) => { consumed.push(args); return { data: true, error: null }; },
+  }) as never;
+  const fresh = { count: 20, window_started: new Date().toISOString() };
+  let attempted = false;
+  await assert.rejects(
+    () => limitFailures(client(fresh), "k", 20, 600, async () => { attempted = true; }),
+    (error: unknown) => error instanceof HttpError && error.status === 429 && (error.headers as Record<string, string>)["Retry-After"] === "600",
+  );
+  assert.equal(attempted, false);
+
+  const expired = { count: 99, window_started: new Date(Date.now() - 601_000).toISOString() };
+  assert.equal(await limitFailures(client(expired), "k", 20, 600, async () => "ok"), "ok");
+  assert.equal(await limitFailures(client(null), "k", 20, 600, async () => "ok"), "ok");
+  assert.equal(consumed.length, 0);
+
+  await assert.rejects(() => limitFailures(client(null), "k", 20, 600, async () => { throw new HttpError(403, "x"); }), /x/);
+  await assert.rejects(() => limitFailures(client(null), "k", 20, 600, async () => { throw new HttpError(500, "y"); }), /y/);
+  assert.deepEqual(consumed, [["consume_rate_limit", { p_key: "k", p_limit: 20, p_window_seconds: 600 }]]);
+});
+
+test("edit-key and claim routes limit guessing", () => {
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.match(read("lib/server/invitation-request.ts"), /limitFailures\(admin, `edit-key-fail:\$\{requestFingerprint\(request\.headers\)\}`, 20, 600/);
+  assert.match(read("app/api/account/invitations/claim/route.ts"), /`claim:\$\{user\.id\}`, 10, 600/);
 });
 
 test("security headers are fresh objects for each response", () => {

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { archetypes, templates } from "../lib/templates.ts";
-import { archetypeCopy, relatedTemplates, templateFit } from "../lib/template-copy.ts";
+import { archetypeCopy, archetypeGuide, relatedTemplates, templateFaq, templateFit } from "../lib/template-copy.ts";
+import { getPost } from "../lib/blog/index.ts";
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
@@ -30,4 +31,12 @@ test("related templates share the archetype, exclude the page itself and are dis
       assert.notEqual(r.id, t.id);
     }
   }
+});
+
+test("template FAQs belong to real templates, archetype guides link to real posts", () => {
+  for (const [id, items] of Object.entries(templateFaq)) {
+    assert.ok(templates.some((t) => t.id === id), id);
+    assert.ok(items!.length >= 3, id);
+  }
+  for (const guide of Object.values(archetypeGuide)) assert.ok(getPost(guide!.href.replace("/blog/", "")), guide!.href);
 });
